@@ -1,0 +1,69 @@
+<!--
+  Lab 6: Software Construction & Development (SE-3102)
+  Name: Sheikh Haseeb-ur-Rehman
+  Roll Number: 2024-SE-31
+  Instructor: Engr. Dr. Asma Javaid
+  Department of Software Engineering, UAJK
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="window">
+    <div class="title-bar">
+      <div class="title-left">
+        <div class="app-icon">
+          <span>+</span><span>-</span>
+          <span>×</span><span>=</span>
+        </div>
+        <span>Calculator</span>
+      </div>
+      <div class="window-controls">
+        <span>&#8211;</span>
+        <span>&#9633;</span>
+        <span>&#10005;</span>
+      </div>
+    </div>
+
+    <div class="calculator-body">
+      <input type="text" id="display" class="display" value="0" readonly>
+
+      <div class="buttons">
+        <!-- Row 1 -->
+        <button class="btn" data-value="7">7</button>
+        <button class="btn" data-value="8">8</button>
+        <button class="btn" data-value="9">9</button>
+        <button class="btn" data-operator="/">/</button>
+        <button class="btn" data-action="ce">CE</button>
+
+        <!-- Row 2 -->
+        <button class="btn" data-value="4">4</button>
+        <button class="btn" data-value="5">5</button>
+        <button class="btn" data-value="6">6</button>
+        <button class="btn" data-operator="*">*</button>
+        <button class="btn" data-action="c">C</button>
+
+        <!-- Row 3 -->
+        <button class="btn" data-value="1">1</button>
+        <button class="btn" data-value="2">2</button>
+        <button class="btn" data-value="3">3</button>
+        <button class="btn" data-operator="-">-</button>
+        <button class="btn btn-equals" data-action="equals">=</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-zero" data-value="0">0</button>
+        <button class="btn" data-value=".">.</button>
+        <button class="btn" data-operator="+">+</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e5e5e5;
+}
+
+.window {
+  width: 310px;
+  background-color: #f3f3f3;
+  border: 1px solid #c5c5c5;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Title Bar */
+.title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 6px 10px;
+  border-bottom: 1px solid #e6e6e6;
+  user-select: none;
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #555555;
+}
+
+.app-icon {
+  width: 18px;
+  height: 18px;
+  background-color: #d9822b;
+  border-radius: 3px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  padding: 2px;
+  font-size: 8px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  line-height: 6px;
+}
+
+.window-controls {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: #666666;
+}
+
+.window-controls span {
+  cursor: default;
+}
+
+/* Calculator Body */
+.calculator-body {
+  padding: 12px;
+}
+
+.display {
+  width: 100%;
+  height: 48px;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-bottom: 2px solid #8a8a8a;
+  border-radius: 3px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  font-size: 26px;
+  text-align: right;
+  color: #111111;
+  outline: none;
+}
+
+/* 5-column x 4-row Button Grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 48px);
+  gap: 6px;
+}
+
+.btn {
+  background-color: #fbfbfb;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
+  font-size: 18px;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.btn:hover {
+  background-color: #efefef;
+}
+
+.btn:active {
+  background-color: #e2e2e2;
+}
+
+.btn:focus {
+  outline: none;
+  border-color: #0078d4;
+  box-shadow: 0 0 0 1px #0078d4;
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+.btn-equals {
+  grid-row: span 2;
+}
