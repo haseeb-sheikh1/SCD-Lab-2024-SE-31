@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 5 · Login and Registration</title>
+  <meta name="description" content="Software Construction & Development Lab 5: login page and registration form.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <p class="course">Software Construction &amp; Development (Lab)</p>
+      <h1>Lab 5</h1>
+      <p class="meta">Department of Software Engineering, University of Azad Jammu and Kashmir, Muzaffarabad</p>
+    </header>
+
+    <section class="card" aria-label="Lab tasks">
+      <div class="tabs" role="tablist" aria-label="Lab tasks">
+        <button class="tab" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true">Login</button>
+        <button class="tab" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" tabindex="-1">Registration</button>
+      </div>
+
+      <!-- Q1: Login -->
+      <div class="panel" role="tabpanel" id="panel-login" aria-labelledby="tab-login">
+        <h2>Sign in</h2>
+        <p class="lede">Use your CNIC and password to continue.</p>
+
+        <form id="login-form" novalidate>
+          <div class="alert" id="login-alert" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="cnic">CNIC</label>
+            <input id="cnic" name="cnic" type="text" inputmode="numeric" autocomplete="username"
+                   placeholder="12345-1234567-1" maxlength="15" aria-describedby="cnic-error">
+            <p class="error" id="cnic-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password"
+                     placeholder="Enter your password" aria-describedby="password-error">
+              <button type="button" class="toggle" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="error" id="password-error"></p>
+          </div>
+
+          <button class="btn primary block" type="submit">Sign in</button>
+        </form>
+
+        <p class="demo">Lab credentials: CNIC <code>12345-1234567-1</code>, password <code>Admin@123</code></p>
+      </div>
+
+      <!-- Q2: Registration -->
+      <div class="panel" role="tabpanel" id="panel-register" aria-labelledby="tab-register" hidden>
+        <h2>Create a profile</h2>
+        <p class="lede">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+        <form id="register-form" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="first-name">First name <span class="req" aria-hidden="true">*</span></label>
+              <input id="first-name" name="firstName" type="text" autocomplete="given-name" aria-describedby="first-name-error" required>
+              <p class="error" id="first-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="last-name">Last name <span class="req" aria-hidden="true">*</span></label>
+              <input id="last-name" name="lastName" type="text" autocomplete="family-name" aria-describedby="last-name-error" required>
+              <p class="error" id="last-name-error"></p>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Gender</legend>
+            <div class="segmented">
+              <label><input type="radio" name="gender" value="Male" checked><span>Male</span></label>
+              <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input id="dob" name="dob" type="date" aria-describedby="dob-hint dob-error">
+            <p class="hint" id="dob-hint">Choose a date from 1 October 1950 up to today.</p>
+            <p class="error" id="dob-error"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Hobbies</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="hobbies" value="Playing Cricket"><span>Playing Cricket</span></label>
+              <label><input type="checkbox" name="hobbies" value="Watching TV"><span>Watching TV</span></label>
+              <label><input type="checkbox" name="hobbies" value="Reading Books"><span>Reading Books</span></label>
+              <label><input type="checkbox" name="hobbies" value="Listening Music"><span>Listening Music</span></label>
+              <label><input type="checkbox" name="hobbies" value="Travelling to New Places"><span>Travelling to New Places</span></label>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn ghost" type="reset" id="reset-btn">Reset</button>
+            <button class="btn primary" type="submit">Submit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Information message box -->
+  <dialog id="info-dialog" aria-labelledby="info-title" aria-describedby="info-message">
+    <div class="dialog-body">
+      <span class="info-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      </span>
+      <div>
+        <h3 id="info-title">Information</h3>
+        <p id="info-message"></p>
+      </div>
+    </div>
+    <form method="dialog" class="dialog-actions">
+      <button class="btn primary" autofocus>OK</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
