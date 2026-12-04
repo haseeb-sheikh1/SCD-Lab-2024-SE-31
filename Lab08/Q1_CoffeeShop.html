@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Shop Temperature Check — Lab 8 (Q1)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+    .range-summary {
+      display: flex;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .range-summary strong { color: #0f172a; font-weight: 600; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    input[type="number"] {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="number"]:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      background: #0f172a;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    button:hover { background: #1e293b; }
+
+    .result {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+    }
+    .result.show { display: block; }
+    .result.ok {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+    .result.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .result.cold {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+    .result-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .result-detail {
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="meta">SE-3102 &middot; Lab 8 &middot; Question 1</div>
+    <h1>Coffee Temperature Check</h1>
+    <p class="subtitle">Enter the cup temperature to verify whether it meets the shop's serving standard.</p>
+
+    <div class="range-summary">
+      <span>Too Cold: <strong>&le; 65&deg;</strong></span>
+      <span>Standard: <strong>66&deg; &ndash; 84&deg;</strong></span>
+      <span>Too Hot: <strong>&ge; 85&deg;</strong></span>
+    </div>
+
+    <form id="coffeeForm" novalidate>
+      <label for="tempInput">Coffee Temperature (&deg;C)</label>
+      <div class="input-row">
+        <input type="number" id="tempInput" placeholder="e.g., 75" step="1" required />
+        <button type="submit">Serve Coffee</button>
+      </div>
+    </form>
+
+    <div id="resultBox" class="result" role="status" aria-live="polite">
+      <div id="resultTitle" class="result-title"></div>
+      <div id="resultDetail" class="result-detail"></div>
+    </div>
+
+    <footer class="footer">
+      <span>Sheikh Haseeb-ur-Rehman</span>
+      <span>2024-SE-31</span>
+    </footer>
+  </main>
+
+  <script>
+    // Custom Exception Hierarchy
+    class CoffeeTemperatureException extends Error {
+      constructor(message, temperature) {
+        super(message);
+        this.name = "CoffeeTemperatureException";
+        this.temperature = temperature;
+      }
+    }
+
+    class TooHotCoffeeCupException extends CoffeeTemperatureException {
+      constructor(temperature) {
+        super("Too Hot Coffee Cup exception", temperature);
+        this.name = "TooHotCoffeeCupException";
+      }
+    }
+
+    class TooColdCoffeeCupException extends CoffeeTemperatureException {
+      constructor(temperature) {
+        super("Too Cold Coffee Cup exception", temperature);
+        this.name = "TooColdCoffeeCupException";
+      }
+    }
+
+    class CoffeeCup {
+      constructor(temperature) {
+        this.temperature = temperature;
+      }
+    }
+
+    class CoffeeShop {
+      serveCoffee(cup) {
+        const temp = cup.temperature;
+        if (temp >= 85) {
+          throw new TooHotCoffeeCupException(temp);
+        }
+        if (temp <= 65) {
+          throw new TooColdCoffeeCupException(temp);
+        }
+        return `Coffee served at ${temp}°C (within the standard 66°–84° range).`;
+      }
+    }
+
+    const shop = new CoffeeShop();
+    const form = document.getElementById("coffeeForm");
+    const tempInput = document.getElementById("tempInput");
+    const resultBox = document.getElementById("resultBox");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultDetail = document.getElementById("resultDetail");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = tempInput.value.trim();
+
+      if (raw === "" || isNaN(Number(raw))) {
+        resultBox.className = "result show error";
+        resultTitle.textContent = "Invalid Input";
+        resultDetail.textContent = "Please enter a valid numeric temperature.";
+        return;
+      }
+
+      const temp = Number(raw);
+      try {
+        const msg = shop.serveCoffee(new CoffeeCup(temp));
+        resultBox.className = "result show ok";
+        resultTitle.textContent = "Coffee Served";
+        resultDetail.textContent = msg;
+      } catch (err) {
+        if (err instanceof TooHotCoffeeCupException) {
+          resultBox.className = "result show error";
+          resultTitle.textContent = err.message;
+          resultDetail.textContent = `Measured: ${err.temperature}°C (Maximum allowed: 84°C)`;
+        } else if (err instanceof TooColdCoffeeCupException) {
+          resultBox.className = "result show cold";
+          resultTitle.textContent = err.message;
+          resultDetail.textContent = `Measured: ${err.temperature}°C (Minimum allowed: 66°C)`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

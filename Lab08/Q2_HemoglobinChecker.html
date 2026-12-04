@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemoglobin (Hb) Level Form — Lab 8 (Q2)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    select:focus, input[type="number"]:focus {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-primary {
+      flex: 1;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .btn-secondary:hover { background: #f8fafc; color: #0f172a; }
+
+    .result {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+    .result.show { display: block; }
+    .result.ok {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+    .result.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .result.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .result-title { font-weight: 600; margin-bottom: 2px; }
+    .result-detail { font-size: 12.5px; opacity: 0.92; }
+
+    .ref-note {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .ref-note-title {
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .ref-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="meta">SE-3102 &middot; Lab 8 &middot; Question 2</div>
+    <h1>Hemoglobin (Hb) Level Check</h1>
+    <p class="subtitle">Determine whether a patient's hemoglobin result falls within the normal clinical range.</p>
+
+    <form id="hbForm" novalidate>
+      <div class="field">
+        <label for="category">Patient Category</label>
+        <select id="category">
+          <option value="MEN">Men (13.5 &ndash; 17.5 g/dL)</option>
+          <option value="WOMEN">Women (12.0 &ndash; 15.5 g/dL)</option>
+          <option value="CHILDREN">Children (11.0 &ndash; 14.0 g/dL)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="hbValue">Hemoglobin Result (g/dL)</label>
+        <input type="number" id="hbValue" step="0.1" placeholder="e.g., 14.2" required />
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Check Level</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Clear</button>
+      </div>
+    </form>
+
+    <div id="resultBox" class="result" role="status" aria-live="polite">
+      <div id="resultTitle" class="result-title"></div>
+      <div id="resultDetail" class="result-detail"></div>
+    </div>
+
+    <div class="ref-note">
+      <div class="ref-note-title">Reference Ranges (g/dL)</div>
+      <div class="ref-grid">
+        <span>Men: <strong>13.5&ndash;17.5</strong></span>
+        <span>Women: <strong>12.0&ndash;15.5</strong></span>
+        <span>Children: <strong>11.0&ndash;14.0</strong></span>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Sheikh Haseeb-ur-Rehman</span>
+      <span>2024-SE-31</span>
+    </footer>
+  </main>
+
+  <script>
+    const CLINICAL_RANGES = {
+      MEN:      { label: "Men",      min: 13.5, max: 17.5 },
+      WOMEN:    { label: "Women",    min: 12.0, max: 15.5 },
+      CHILDREN: { label: "Children", min: 11.0, max: 14.0 }
+    };
+
+    // Custom Exception Hierarchy
+    class AbnormalHemoglobinException extends Error {
+      constructor(message) {
+        super(message);
+        this.name = "AbnormalHemoglobinException";
+      }
+    }
+
+    class LowHemoglobinException extends AbnormalHemoglobinException {
+      constructor(label, value, minRange) {
+        super(`${value.toFixed(1)} g/dL is below the normal minimum (${minRange.toFixed(1)} g/dL) for ${label}.`);
+        this.name = "LowHemoglobinException";
+      }
+    }
+
+    class HighHemoglobinException extends AbnormalHemoglobinException {
+      constructor(label, value, maxRange) {
+        super(`${value.toFixed(1)} g/dL is above the normal maximum (${maxRange.toFixed(1)} g/dL) for ${label}.`);
+        this.name = "HighHemoglobinException";
+      }
+    }
+
+    function validateHemoglobin(categoryKey, hbValue) {
+      const range = CLINICAL_RANGES[categoryKey];
+      if (hbValue < range.min) {
+        throw new LowHemoglobinException(range.label, hbValue, range.min);
+      }
+      if (hbValue > range.max) {
+        throw new HighHemoglobinException(range.label, hbValue, range.max);
+      }
+      return `${hbValue.toFixed(1)} g/dL is within the normal range (${range.min.toFixed(1)}–${range.max.toFixed(1)} g/dL) for ${range.label}.`;
+    }
+
+    const form = document.getElementById("hbForm");
+    const categoryEl = document.getElementById("category");
+    const hbInput = document.getElementById("hbValue");
+    const resultBox = document.getElementById("resultBox");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultDetail = document.getElementById("resultDetail");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = hbInput.value.trim();
+      const catKey = categoryEl.value;
+
+      try {
+        if (raw === "") {
+          throw new TypeError("Please enter a hemoglobin test result.");
+        }
+        const value = Number(raw);
+        if (isNaN(value) || value <= 0) {
+          throw new RangeError("Hemoglobin level must be a positive numeric value.");
+        }
+
+        const msg = validateHemoglobin(catKey, value);
+        resultBox.className = "result show ok";
+        resultTitle.textContent = "Normal Hemoglobin Level";
+        resultDetail.textContent = msg;
+      } catch (err) {
+        if (err instanceof LowHemoglobinException || err instanceof HighHemoglobinException) {
+          resultBox.className = "result show error";
+          resultTitle.textContent = err.name;
+          resultDetail.textContent = err.message;
+        } else {
+          resultBox.className = "result show warn";
+          resultTitle.textContent = "Invalid Input";
+          resultDetail.textContent = err.message;
+        }
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      hbInput.value = "";
+      resultBox.className = "result";
+      hbInput.focus();
+    });
+  </script>
+</body>
+</html>
